@@ -1,0 +1,19 @@
+# Local-only Jenkins for this assessment. Runs as root so it can use the host Docker socket without extra setup.
+# Do not expose this beyond localhost.
+services:
+  jenkins:
+    build: .
+    image: assessment-jenkins:local
+    container_name: assessment-jenkins
+    user: root
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=false"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
