@@ -1,0 +1,12 @@
+.git
+.gitignore
+jenkins/
+terraform/
+app/tests/
+app/requirements-dev.txt
+app/pytest.ini
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+README.md

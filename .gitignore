@@ -5,3 +5,7 @@ __pycache__/
 .terraform/
 *.tfstate
 *.tfstate.*
+*.tfvars
+.env
+*-output.txt
+jenkins-console.txt
