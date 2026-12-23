@@ -1,0 +1,489 @@
+$ terraform apply -auto-approve -var="image_tag=$TAG" -var="alert_email=ashutoshjadhav112200@gmail.com" | Tee-Object -FilePath ..\terraform-apply-output.txt
+data.aws_vpc.default: Reading...
+data.aws_ami.al2023: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_caller_identity.current: Read complete after 1s [id=090413359230]
+data.aws_vpc.default: Read complete after 1s [id=vpc-0121e120d3fdf8edb]
+data.aws_ami.al2023: Read complete after 1s [id=ami-095ce49368f12e811]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_log_group.app will be created
+  + resource "aws_cloudwatch_log_group" "app" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/ec2/devops-test-app"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 7
+      + skip_destroy      = false
+      + tags_all          = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "devops-test-app"
+        }
+    }
+
+  # aws_cloudwatch_metric_alarm.status_check will be created
+  + resource "aws_cloudwatch_metric_alarm" "status_check" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "Triggers if EC2 instance fails status checks"
+      + alarm_name                            = "devops-test-app-status-check-failed"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "StatusCheckFailed"
+      + namespace                             = "AWS/EC2"
+      + period                                = 60
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "devops-test-app"
+        }
+      + threshold                             = 0
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_iam_instance_profile.ec2_profile will be created
+  + resource "aws_iam_instance_profile" "ec2_profile" {
+      + arn         = (known after apply)
+      + create_date = (known after apply)
+      + id          = (known after apply)
+      + name        = "devops-test-app-instance-profile"
+      + name_prefix = (known after apply)
+      + path        = "/"
+      + role        = "devops-test-app-ec2-role"
+      + tags_all    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "devops-test-app"
+        }
+      + unique_id   = (known after apply)
+    }
+
+  # aws_iam_role.ec2_role will be created
+  + resource "aws_iam_role" "ec2_role" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "devops-test-app-ec2-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "devops-test-app"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role_policy.ecr_and_logs will be created
+  + resource "aws_iam_role_policy" "ecr_and_logs" {
+      + id          = (known after apply)
+      + name        = "devops-test-app-ecr-pull-and-logs"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # aws_iam_role_policy_attachment.ssm will be created
+  + resource "aws_iam_role_policy_attachment" "ssm" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+      + role       = "devops-test-app-ec2-role"
+    }
+
+  # aws_instance.app will be created
+  + resource "aws_instance" "app" {
+      + ami                                  = "ami-095ce49368f12e811"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + cpu_core_count                       = (known after apply)
+      + cpu_threads_per_core                 = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "devops-test-app-instance-profile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "devops-test-app"
+        }
+      + tags_all                             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "devops-test-app"
+          + "Project"   = "devops-test-app"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = "41407e6742ead6244f8ba768fdffab8cb28bed50"
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device (known after apply)
+    }
+
+  # aws_security_group.app_sg will be created
+  + resource "aws_security_group" "app_sg" {
+      + arn                    = (known after apply)
+      + description            = "Allow public HTTP to app port only; access via SSM"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + from_port        = 0
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "-1"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "App HTTP port"
+              + from_port        = 5000
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 5000
+            },
+        ]
+      + name                   = "devops-test-app-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "devops-test-app"
+        }
+      + vpc_id                 = "vpc-0121e120d3fdf8edb"
+    }
+
+  # aws_sns_topic.alerts will be created
+  + resource "aws_sns_topic" "alerts" {
+      + arn                         = (known after apply)
+      + beginning_archive_time      = (known after apply)
+      + content_based_deduplication = false
+      + fifo_throughput_scope       = (known after apply)
+      + fifo_topic                  = false
+      + id                          = (known after apply)
+      + name                        = "devops-test-app-alerts"
+      + name_prefix                 = (known after apply)
+      + owner                       = (known after apply)
+      + policy                      = (known after apply)
+      + signature_version           = (known after apply)
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "devops-test-app"
+        }
+      + tracing_config              = (known after apply)
+    }
+
+  # aws_sns_topic_subscription.email will be created
+  + resource "aws_sns_topic_subscription" "email" {
+      + arn                             = (known after apply)
+      + confirmation_timeout_in_minutes = 1
+      + confirmation_was_authenticated  = (known after apply)
+      + endpoint                        = "ashutoshjadhav112200@gmail.com"
+      + endpoint_auto_confirms          = false
+      + filter_policy_scope             = (known after apply)
+      + id                              = (known after apply)
+      + owner_id                        = (known after apply)
+      + pending_confirmation            = (known after apply)
+      + protocol                        = "email"
+      + raw_message_delivery            = false
+      + topic_arn                       = (known after apply)
+    }
+
+Plan: 10 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + app_url     = (known after apply)
+  + instance_id = (known after apply)
+  + orders_url  = (known after apply)
+aws_iam_role.ec2_role: Creating...
+aws_cloudwatch_log_group.app: Creating...
+aws_sns_topic.alerts: Creating...
+aws_security_group.app_sg: Creating...
+aws_cloudwatch_log_group.app: Creation complete after 0s [id=/ec2/devops-test-app]
+aws_sns_topic.alerts: Creation complete after 0s [id=arn:aws:sns:ap-south-1:090413359230:devops-test-app-alerts]
+aws_sns_topic_subscription.email: Creating...
+aws_sns_topic_subscription.email: Creation complete after 0s [id=arn:aws:sns:ap-south-1:090413359230:devops-test-app-alerts:57fe5aae-4363-422e-afa6-b5ea4bc74aad]
+aws_iam_role.ec2_role: Creation complete after 2s [id=devops-test-app-ec2-role]
+aws_iam_role_policy_attachment.ssm: Creating...
+aws_iam_role_policy.ecr_and_logs: Creating...
+aws_iam_instance_profile.ec2_profile: Creating...
+aws_security_group.app_sg: Creation complete after 2s [id=sg-0af925ee4926bf386]
+aws_iam_role_policy_attachment.ssm: Creation complete after 1s [id=devops-test-app-ec2-role-20261223110535349200000001]
+aws_iam_role_policy.ecr_and_logs: Creation complete after 2s [id=devops-test-app-ec2-role:devops-test-app-ecr-pull-and-logs]
+aws_iam_instance_profile.ec2_profile: Creation complete after 8s [id=devops-test-app-instance-profile]
+aws_instance.app: Creating...
+aws_instance.app: Still creating... [00m10s elapsed]
+aws_instance.app: Creation complete after 12s [id=i-05b12bbed9d3061b1]
+aws_cloudwatch_metric_alarm.status_check: Creating...
+aws_cloudwatch_metric_alarm.status_check: Creation complete after 0s [id=devops-test-app-status-check-failed]
+
+Apply complete! Resources: 10 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+app_url = "http://13.233.75.185:5000/health"
+instance_id = "i-05b12bbed9d3061b1"
+orders_url = "http://13.233.75.185:5000/orders"
+
+$ terraform apply -auto-approve -replace="aws_instance.app" -var="image_tag=$TAG" -var="alert_email=ashutoshjadhav112200@gmail.com" | Tee-Object -FilePath ..\terraform-apply-output.txt
+data.aws_vpc.default: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_ami.al2023: Reading...
+aws_cloudwatch_log_group.app: Refreshing state... [id=/ec2/devops-test-app]
+aws_iam_role.ec2_role: Refreshing state... [id=devops-test-app-ec2-role]
+aws_sns_topic.alerts: Refreshing state... [id=arn:aws:sns:ap-south-1:090413359230:devops-test-app-alerts]
+data.aws_caller_identity.current: Read complete after 0s [id=090413359230]
+aws_sns_topic_subscription.email: Refreshing state... [id=arn:aws:sns:ap-south-1:090413359230:devops-test-app-alerts:57fe5aae-4363-422e-afa6-b5ea4bc74aad]
+data.aws_vpc.default: Read complete after 0s [id=vpc-0121e120d3fdf8edb]
+aws_security_group.app_sg: Refreshing state... [id=sg-0af925ee4926bf386]
+data.aws_ami.al2023: Read complete after 0s [id=ami-095ce49368f12e811]
+aws_iam_role_policy_attachment.ssm: Refreshing state... [id=devops-test-app-ec2-role-20261223110535349200000001]
+aws_iam_instance_profile.ec2_profile: Refreshing state... [id=devops-test-app-instance-profile]
+aws_iam_role_policy.ecr_and_logs: Refreshing state... [id=devops-test-app-ec2-role:devops-test-app-ecr-pull-and-logs]
+aws_instance.app: Refreshing state... [id=i-05b12bbed9d3061b1]
+aws_cloudwatch_metric_alarm.status_check: Refreshing state... [id=devops-test-app-status-check-failed]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_metric_alarm.status_check will be updated in-place
+  ~ resource "aws_cloudwatch_metric_alarm" "status_check" {
+      ~ dimensions                            = {
+          - "InstanceId" = "i-05b12bbed9d3061b1"
+        } -> (known after apply)
+        id                                    = "devops-test-app-status-check-failed"
+        tags                                  = {}
+        # (21 unchanged attributes hidden)
+    }
+
+  # aws_instance.app will be replaced, as requested
+-/+ resource "aws_instance" "app" {
+      ~ arn                                  = "arn:aws:ec2:ap-south-1:090413359230:instance/i-05b12bbed9d3061b1" -> (known after apply)
+      ~ availability_zone                    = "ap-south-1b" -> (known after apply)
+      ~ cpu_core_count                       = 1 -> (known after apply)
+      ~ cpu_threads_per_core                 = 2 -> (known after apply)
+      ~ disable_api_stop                     = false -> (known after apply)
+      ~ disable_api_termination              = false -> (known after apply)
+      ~ ebs_optimized                        = false -> (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      - hibernation                          = false -> null
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      ~ id                                   = "i-05b12bbed9d3061b1" -> (known after apply)
+      ~ instance_initiated_shutdown_behavior = "stop" -> (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      ~ instance_state                       = "running" -> (known after apply)
+      ~ ipv6_address_count                   = 0 -> (known after apply)
+      ~ ipv6_addresses                       = [] -> (known after apply)
+      + key_name                             = (known after apply)
+      ~ monitoring                           = false -> (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      ~ placement_partition_number           = 0 -> (known after apply)
+      ~ primary_network_interface_id         = "eni-05d6abc6d29a843fa" -> (known after apply)
+      ~ private_dns                          = "ip-172-31-8-197.ap-south-1.compute.internal" -> (known after apply)
+      ~ private_ip                           = "172.31.8.197" -> (known after apply)
+      ~ public_dns                           = "ec2-13-233-75-185.ap-south-1.compute.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "13.233.75.185" -> (known after apply)
+      ~ secondary_private_ips                = [] -> (known after apply)
+      ~ security_groups                      = [
+          - "devops-test-app-sg",
+        ] -> (known after apply)
+      + spot_instance_request_id             = (known after apply)
+      ~ subnet_id                            = "subnet-0aa27ef74c2f20f24" -> (known after apply)
+        tags                                 = {
+            "Name" = "devops-test-app"
+        }
+      ~ tenancy                              = "default" -> (known after apply)
+      ~ user_data                            = "41407e6742ead6244f8ba768fdffab8cb28bed50" -> "f6c145e14926fc65d4c3c6403bb6dd0dfc05cf16" # forces replacement
+      + user_data_base64                     = (known after apply)
+        # (9 unchanged attributes hidden)
+
+      ~ capacity_reservation_specification (known after apply)
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      ~ cpu_options (known after apply)
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      ~ ebs_block_device (known after apply)
+
+      ~ enclave_options (known after apply)
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      ~ ephemeral_block_device (known after apply)
+
+      ~ instance_market_options (known after apply)
+
+      ~ maintenance_options (known after apply)
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      ~ metadata_options {
+          ~ instance_metadata_tags      = "disabled" -> (known after apply)
+            # (4 unchanged attributes hidden)
+        }
+
+      ~ network_interface (known after apply)
+
+      ~ private_dns_name_options (known after apply)
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      ~ root_block_device (known after apply)
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = false -> null
+          - iops                  = 3000 -> null
+          - tags                  = {
+              - "ManagedBy" = "terraform"
+              - "Project"   = "devops-test-app"
+            } -> null
+          - tags_all              = {
+              - "ManagedBy" = "terraform"
+              - "Project"   = "devops-test-app"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-0a52a54b4da55477c" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+Plan: 1 to add, 1 to change, 1 to destroy.
+
+Changes to Outputs:
+  ~ app_url     = "http://13.233.75.185:5000/health" -> (known after apply)
+  ~ instance_id = "i-05b12bbed9d3061b1" -> (known after apply)
+  ~ orders_url  = "http://13.233.75.185:5000/orders" -> (known after apply)
+aws_instance.app: Destroying... [id=i-05b12bbed9d3061b1]
+aws_instance.app: Still destroying... [id=i-05b12bbed9d3061b1, 00m10s elapsed]
+aws_instance.app: Still destroying... [id=i-05b12bbed9d3061b1, 00m20s elapsed]
+aws_instance.app: Destruction complete after 30s
+aws_instance.app: Creating...
+aws_instance.app: Still creating... [00m10s elapsed]
+aws_instance.app: Creation complete after 12s [id=i-06390e8a842549fe1]
+aws_cloudwatch_metric_alarm.status_check: Modifying... [id=devops-test-app-status-check-failed]
+aws_cloudwatch_metric_alarm.status_check: Modifications complete after 1s [id=devops-test-app-status-check-failed]
+
+Apply complete! Resources: 1 added, 1 changed, 1 destroyed.
+
+Outputs:
+
+app_url = "http://13.233.201.242:5000/health"
+instance_id = "i-06390e8a842549fe1"
+orders_url = "http://13.233.201.242:5000/orders"

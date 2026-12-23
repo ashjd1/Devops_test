@@ -1,0 +1,279 @@
+Started by user unknown or anonymous
+Obtained Jenkinsfile from git https://github.com/ashjd1/Devops_test.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/devops-test-pipeline
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository https://github.com/ashjd1/Devops_test.git
+ > git init /var/jenkins_home/workspace/devops-test-pipeline # timeout=10
+Fetching upstream changes from https://github.com/ashjd1/Devops_test.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/ashjd1/Devops_test.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://github.com/ashjd1/Devops_test.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision ae065529775ea87dea49b59f42e240d73e3459bf (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f ae065529775ea87dea49b59f42e240d73e3459bf # timeout=10
+Commit message: "Task 2: Complete declarative Jenkinsfile with lint, pytest, SHA tagging, and ECR push"
+ > git rev-list --no-walk ae065529775ea87dea49b59f42e240d73e3459bf # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 15 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/devops-test-pipeline/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/ashjd1/Devops_test.git # timeout=10
+Fetching upstream changes from https://github.com/ashjd1/Devops_test.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/ashjd1/Devops_test.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision ae065529775ea87dea49b59f42e240d73e3459bf (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f ae065529775ea87dea49b59f42e240d73e3459bf # timeout=10
+Commit message: "Task 2: Complete declarative Jenkinsfile with lint, pytest, SHA tagging, and ECR push"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Lint & Unit Tests)
+[Pipeline] sh
++ python3 -m venv .venv
++ . .venv/bin/activate
++ deactivate nondestructive
++ [ -n  ]
++ [ -n  ]
++ hash -r
++ [ -n  ]
++ unset VIRTUAL_ENV
++ unset VIRTUAL_ENV_PROMPT
++ [ ! nondestructive = nondestructive ]
++ uname
++ export VIRTUAL_ENV=/var/jenkins_home/workspace/devops-test-pipeline/.venv
++ _OLD_VIRTUAL_PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/var/jenkins_home/workspace/devops-test-pipeline/.venv/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ export PATH
++ VIRTUAL_ENV_PROMPT=.venv
++ export VIRTUAL_ENV_PROMPT
++ [ -n  ]
++ [ -z  ]
++ _OLD_VIRTUAL_PS1=# 
++ PS1=(.venv) # 
++ export PS1
++ hash -r
++ pip install --no-cache-dir -r app/requirements.txt -r app/requirements-dev.txt flake8
+Collecting flake8
+  Downloading flake8-7.5.0-py2.py3-none-any.whl.metadata (3.8 kB)
+Collecting flask==3.0.3 (from -r app/requirements.txt (line 1))
+  Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting pytest==8.3.3 (from -r app/requirements-dev.txt (line 1))
+  Downloading pytest-8.3.3-py3-none-any.whl.metadata (7.5 kB)
+Collecting flake8
+  Downloading flake8-7.1.1-py2.py3-none-any.whl.metadata (3.8 kB)
+Collecting mccabe<0.8.0,>=0.7.0 (from flake8)
+  Downloading mccabe-0.7.0-py2.py3-none-any.whl.metadata (5.0 kB)
+Collecting pycodestyle<2.13.0,>=2.12.0 (from flake8)
+  Downloading pycodestyle-2.12.1-py2.py3-none-any.whl.metadata (4.5 kB)
+Collecting pyflakes<3.3.0,>=3.2.0 (from flake8)
+  Downloading pyflakes-3.2.0-py2.py3-none-any.whl.metadata (3.5 kB)
+Collecting Werkzeug>=3.0.0 (from flask==3.0.3->-r app/requirements.txt (line 1))
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting Jinja2>=3.1.2 (from flask==3.0.3->-r app/requirements.txt (line 1))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting itsdangerous>=2.1.2 (from flask==3.0.3->-r app/requirements.txt (line 1))
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting click>=8.1.3 (from flask==3.0.3->-r app/requirements.txt (line 1))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting blinker>=1.6.2 (from flask==3.0.3->-r app/requirements.txt (line 1))
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting iniconfig (from pytest==8.3.3->-r app/requirements-dev.txt (line 1))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging (from pytest==8.3.3->-r app/requirements-dev.txt (line 1))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.3.3->-r app/requirements-dev.txt (line 1))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->flask==3.0.3->-r app/requirements.txt (line 1))
+  Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading flake8-7.1.1-py2.py3-none-any.whl (57 kB)
+Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+Downloading pytest-8.3.3-py3-none-any.whl (342 kB)
+Downloading mccabe-0.7.0-py2.py3-none-any.whl (7.3 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading pycodestyle-2.12.1-py2.py3-none-any.whl (31 kB)
+Downloading pyflakes-3.2.0-py2.py3-none-any.whl (62 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Installing collected packages: pyflakes, pycodestyle, pluggy, packaging, mccabe, MarkupSafe, itsdangerous, iniconfig, click, blinker, Werkzeug, pytest, Jinja2, flake8, flask
+
+Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 flake8-7.1.1 flask-3.0.3 iniconfig-2.3.1 itsdangerous-2.2.0 mccabe-0.7.0 packaging-26.4 pluggy-1.7.0 pycodestyle-2.12.1 pyflakes-3.2.0 pytest-8.3.3
++ flake8 app/ --max-line-length=100
++ cd app
++ pytest
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.3.3, pluggy-1.7.0
+rootdir: /var/jenkins_home/workspace/devops-test-pipeline/app
+configfile: pytest.ini
+testpaths: tests
+collected 2 items
+
+tests/test_main.py ..                                                    [100%]
+
+============================== 2 passed in 0.16s ===============================
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build Image)
+[Pipeline] sh
++ docker build -t devops-test-app:ae065529775ea87dea49b59f42e240d73e3459bf .
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  20.48kB
+Step 1/14 : FROM python:3.11.9-slim AS builder
+ ---> 8fb099199b9f
+Step 2/14 : WORKDIR /build
+ ---> Using cache
+ ---> 83de0afedd03
+Step 3/14 : COPY app/requirements.txt .
+ ---> Using cache
+ ---> 7c81e3e31fb3
+Step 4/14 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+ ---> Using cache
+ ---> de42c107df3b
+Step 5/14 : FROM python:3.11.9-slim
+ ---> 8fb099199b9f
+Step 6/14 : RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
+ ---> Running in 90ba8df6e74c
+Adding group `appgroup' (GID 101) ...
+Done.
+Adding system user `appuser' (UID 100) ...
+Adding new user `appuser' (UID 100) with group `appgroup' ...
+Not creating `/nonexistent'.
+ ---> Removed intermediate container 90ba8df6e74c
+ ---> 3e86f07a30bf
+Step 7/14 : WORKDIR /app
+ ---> Running in 09a9192bcf3c
+ ---> Removed intermediate container 09a9192bcf3c
+ ---> b8e79ff7e935
+Step 8/14 : COPY --from=builder /install /usr/local
+ ---> 6fe688865e25
+Step 9/14 : COPY app/ .
+ ---> eef1ddbbf165
+Step 10/14 : RUN chown -R appuser:appgroup /app
+ ---> Running in b8f519d158e1
+ ---> Removed intermediate container b8f519d158e1
+ ---> 78c18ad70da1
+Step 11/14 : USER appuser
+ ---> Running in 1ef711753b78
+ ---> Removed intermediate container 1ef711753b78
+ ---> 190d933c209b
+Step 12/14 : EXPOSE 5000
+ ---> Running in 7ccd399d9cc3
+ ---> Removed intermediate container 7ccd399d9cc3
+ ---> e0e2b63afa96
+Step 13/14 : HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)" || exit 1
+ ---> Running in 46ffd9d95b11
+ ---> Removed intermediate container 46ffd9d95b11
+ ---> bbcf4ddba863
+Step 14/14 : CMD ["python", "main.py"]
+ ---> Running in f21344fd77e8
+ ---> Removed intermediate container f21344fd77e8
+ ---> 761471c7e65d
+Successfully built 761471c7e65d
+Successfully tagged devops-test-app:ae065529775ea87dea49b59f42e240d73e3459bf
++ docker tag devops-test-app:ae065529775ea87dea49b59f42e240d73e3459bf 090413359230.dkr.ecr.ap-south-1.amazonaws.com/devops-test-app:ae065529775ea87dea49b59f42e240d73e3459bf
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push to ECR)
+[Pipeline] withCredentials
+Masking supported pattern matches of $AWS_ACCESS_KEY_ID or $AWS_SECRET_ACCESS_KEY
+[Pipeline] {
+[Pipeline] sh
++ aws ecr get-login-password --region ap-south-1
++ docker login --username AWS --password-stdin 090413359230.dkr.ecr.ap-south-1.amazonaws.com
+WARNING! Your password will be stored unencrypted in /root/.docker/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
++ docker push 090413359230.dkr.ecr.ap-south-1.amazonaws.com/devops-test-app:ae065529775ea87dea49b59f42e240d73e3459bf
+The push refers to repository [090413359230.dkr.ecr.ap-south-1.amazonaws.com/devops-test-app]
+98d167576f7c: Waiting
+95b5b248c442: Layer already exists
+a2318d6c47ec: Waiting
+d534b3df1e9e: Layer already exists
+334af29dc78e: Waiting
+de502f83116d: Waiting
+334af29dc78e: Layer already exists
+98d167576f7c: Layer already exists
+202f269e6a18: Waiting
+a2318d6c47ec: Layer already exists
+7e25757563d6: Waiting
+202f269e6a18: Pushed
+6a2359741034: Pushed
+de502f83116d: Pushed
+7e25757563d6: Pushed
+9680033292b3: Pushed
+ae065529775ea87dea49b59f42e240d73e3459bf: digest: sha256:761471c7e65d8ef2ff1b4a53ff07c930938a0818f43904d4535c6f33d5706ee5 size: 2489
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] sh
++ docker rmi -f devops-test-app:ae065529775ea87dea49b59f42e240d73e3459bf 090413359230.dkr.ecr.ap-south-1.amazonaws.com/devops-test-app:ae065529775ea87dea49b59f42e240d73e3459bf
+Untagged: devops-test-app:ae065529775ea87dea49b59f42e240d73e3459bf
+Untagged: 090413359230.dkr.ecr.ap-south-1.amazonaws.com/devops-test-app:ae065529775ea87dea49b59f42e240d73e3459bf
+Deleted: sha256:761471c7e65d8ef2ff1b4a53ff07c930938a0818f43904d4535c6f33d5706ee5
+Deleted: sha256:bbcf4ddba863cb917f04aa0930626db0b486f10f4bb6f3e0fb885493991d6f5a
+Deleted: sha256:e0e2b63afa96840c5377f2c1e4298802c91d0402bd01cd01ea5b4c5280a898fe
+Deleted: sha256:190d933c209b745ed05070af3eea1cbf905561a5dab592bd5c16c25414a9a13a
+Deleted: sha256:78c18ad70da1fa62deba629da8b46f33f17b57473be8650287005264ba5cc835
+Deleted: sha256:eef1ddbbf16517922de34efc41561fb3f1a876d52af3a0ae1469904b0819b74f
+Deleted: sha256:6fe688865e25a769b52d3c7e37cd5e147e74d5942623d3925ebe6ad6545abaa6
+Deleted: sha256:b8e79ff7e935d92c857b3060f54c53134a592b3c9c255fbf229767c9decf296c
+Deleted: sha256:3e86f07a30bf7e74468e29c4a4155687580534ce19adb694dfa3a7297fe48fc7
+[Pipeline] deleteDir
+[Pipeline] echo
+SUCCESS: Pushed 090413359230.dkr.ecr.ap-south-1.amazonaws.com/devops-test-app:ae065529775ea87dea49b59f42e240d73e3459bf
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
